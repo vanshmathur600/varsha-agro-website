@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Varsha Agro Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#1f5c37;--green-dark:#143d25;--green-light:#eaf3e8;--gold:#9a6a00;--gold-light:#f0c852;--cream:#f9f6f0;--text:#1f2a24;--muted:#556655}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif}
+    header{background:#fff;padding:10px 5%;display:flex;align-items:center;gap:20px;box-shadow:0 2px 12px #0001}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo img{width:60px;height:60px;object-fit:contain}
+    .logo-text{font-family:'Playfair Display',serif;font-size:22px;color:var(--green);line-height:1.1}
+    .logo-text span{display:block;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+    .steps{display:flex;align-items:center;margin-left:auto;flex-wrap:wrap;gap:4px}
+    .step{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;font-weight:600;font-size:14px;color:var(--muted)}
+    .step.active{background:var(--green);color:white}
+    .step.done{background:var(--green-light);color:var(--green)}
+    .step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#dde5d7;color:var(--muted)}
+    .step.active .step-num{background:white;color:var(--green)}
+    .step.done .step-num{background:var(--green);color:white}
+    .step-divider{width:20px;height:2px;background:#dde5d7}
+    .checkout-page{padding:44px 6%;max-width:1200px;margin:0 auto}
+    .checkout-layout{display:grid;grid-template-columns:1.4fr .9fr;gap:28px;align-items:start}
+    .panel{background:white;border-radius:10px;box-shadow:0 4px 16px #0001;padding:30px;border:1px solid #eef2ea;margin-bottom:20px}
+    .panel h2{font-family:'Playfair Display',serif;color:var(--green);font-size:24px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid #eef2ea}
+    label{display:block;color:#475247;font-weight:600;margin-bottom:6px;font-size:14px}
+    input,select,textarea{width:100%;padding:13px;border:1.5px solid #d7dfd1;border-radius:6px;font-size:15px;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;margin-bottom:18px}
+    input:focus,select:focus,textarea:focus{border-color:var(--green)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-row > div{display:flex;flex-direction:column}
+    .form-row > div input,.form-row > div select{margin-bottom:0}
+    .payment-options{display:grid;gap:12px;margin-top:4px}
+    .payment-option{display:flex;align-items:center;gap:14px;padding:16px;border:2px solid #d7dfd1;border-radius:8px;cursor:pointer;transition:.2s}
+    .payment-option:hover,.payment-option.selected{border-color:var(--green);background:var(--green-light)}
+    .payment-option input[type=radio]{width:auto;margin:0;accent-color:var(--green)}
+    .payment-option label{cursor:pointer;margin:0;font-weight:600;font-size:15px;color:var(--text)}
+    .payment-option p{font-size:13px;color:var(--muted);margin:2px 0 0;font-weight:400}
+    .pay-icon{font-size:24px}
+    .upi-input{margin-top:12px;display:none}
+    .upi-input.show{display:block}
+    .order-summary{background:white;border-radius:10px;box-shadow:0 4px 16px #0001;padding:26px;border:1px solid #eef2ea;position:sticky;top:20px}
+    .order-summary h2{font-family:'Playfair Display',serif;color:var(--green);font-size:22px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #eef2ea}
+    .order-item{display:flex;gap:12px;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f4ee}
+    .order-item:last-of-type{border-bottom:0}
+    .order-item img{width:56px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0}
+    .order-item-info{flex:1}
+    .order-item-info h4{font-size:14px;font-weight:600;margin-bottom:2px}
+    .order-item-info p{font-size:13px;color:var(--muted)}
+    .order-item-price{font-weight:700;font-size:15px;white-space:nowrap}
+    .summary-rows{margin-top:16px;padding-top:16px;border-top:1px solid #eef2ea}
+    .summary-row{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:12px;font-size:15px}
+    .summary-total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;color:var(--text);border-top:2px solid var(--green);padding-top:14px;margin-top:8px}
+    .place-order-btn{display:block;width:100%;margin-top:20px;padding:16px;text-align:center;font-weight:700;border-radius:8px;border:0;cursor:pointer;font-size:16px;background:var(--green);color:white;font-family:'DM Sans',sans-serif;transition:.2s}
+    .place-order-btn:hover{background:var(--green-dark)}
+    .secure-note{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+    .success-screen{display:none;text-align:center;padding:60px 20px}
+    .success-screen.show{display:block}
+    .success-icon{font-size:72px;margin-bottom:20px}
+    .success-screen h1{font-family:'Playfair Display',serif;color:var(--green);font-size:40px;margin-bottom:14px}
+    .success-screen p{color:var(--muted);font-size:17px;line-height:1.7;max-width:500px;margin:0 auto 28px}
+    .success-screen a{display:inline-block;padding:14px 30px;background:var(--green);color:white;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+    .order-id{background:var(--green-light);color:var(--green);padding:10px 20px;border-radius:6px;font-weight:700;display:inline-block;margin-bottom:22px;letter-spacing:1px}
+    footer{background:#0f1f15;color:#aabfb0;text-align:center;padding:24px;font-size:14px;margin-top:60px}
+    footer span{color:var(--gold-light)}
+    @media(max-width:960px){.checkout-layout{grid-template-columns:1fr}.order-summary{position:static}}
+    @media(max-width:600px){.steps{display:none}.checkout-page{padding:28px 4%}.form-row{grid-template-columns:1fr}.panel{padding:22px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Varsha Agro Products Logo">
+      <div class="logo-text">Varsha Agro<span>Products</span></div>
+    </a>
+    <div class="steps">
+      <div class="step done"><div class="step-num">✓</div> Cart</div>
+      <div class="step-divider"></div>
+      <div class="step active"><div class="step-num">2</div> Details</div>
+      <div class="step-divider"></div>
+      <div class="step"><div class="step-num">3</div> Confirm</div>
+    </div>
+  </header>
+
+  <div class="checkout-page" id="successScreen" style="display:none">
+    <div class="success-screen show">
+      <div class="success-icon">🎉</div>
+      <div class="order-id" id="orderId">ORDER #VAP-000000</div>
+      <h1>Order Placed!</h1>
+      <p>Thank you for your order. We will contact you on your phone number to confirm delivery details. Your fresh products will be with you soon!</p>
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </div>
+
+  <div class="checkout-page" id="checkoutMain">
+    <div class="checkout-layout">
+      <div>
+        <div class="panel">
+          <h2>📦 Delivery Details</h2>
+          <div class="form-row">
+            <div><label>Full Name</label><input type="text" id="delivName" placeholder="Your full name" required></div>
+            <div><label>Phone Number</label><input type="tel" id="delivPhone" maxlength="10" placeholder="10-digit mobile number" required></div>
+          </div>
+          <label>Email Address (optional)</label>
+          <input type="email" id="delivEmail" placeholder="For order confirmation email">
+          <label>Delivery Address</label>
+          <textarea id="delivAddress" rows="3" placeholder="House number, street, area, city..." required style="resize:vertical;margin-bottom:18px"></textarea>
+          <div class="form-row">
+            <div><label>City</label><input type="text" id="delivCity" placeholder="City" required></div>
+            <div><label>Pincode</label><input type="text" id="delivPin" maxlength="6" placeholder="6-digit pincode" required></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>💳 Payment Method</h2>
+          <div class="payment-options">
+            <div class="payment-option selected" onclick="selectPayment(this,'cod')">
+              <input type="radio" name="payment" value="cod" checked>
+              <div class="pay-icon">💵</div>
+              <div><label>Cash on Delivery</label><p>Pay when your order arrives at your door</p></div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this,'upi')">
+              <input type="radio" name="payment" value="upi">
+              <div class="pay-icon">📱</div>
+              <div>
+                <label>UPI / PhonePe / GPay</label>
+                <p>Pay via any UPI app instantly</p>
+                <div class="upi-input" id="upiInputBox">
+                  <input type="text" id="upiId" placeholder="Enter UPI ID (e.g. name@upi)" style="margin-top:10px;margin-bottom:0">
+                </div>
+              </div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this,'whatsapp')">
+              <input type="radio" name="payment" value="whatsapp">
+              <div class="pay-icon">💬</div>
+              <div><label>Order via WhatsApp</label><p>We'll confirm your order over WhatsApp</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="order-summary">
+        <h2>Your Order</h2>
+        <div id="orderItems"></div>
+        <div class="summary-rows">
+          <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">Rs. 0</span></div>
+          <div class="summary-row"><span>Delivery</span><span id="sumDelivery">Rs. 50</span></div>
+          <div class="summary-total"><span>Total</span><span id="sumTotal">Rs. 0</span></div>
+        </div>
+        <button class="place-order-btn" onclick="placeOrder()">Place Order →</button>
+        <p class="secure-note">🔒 Your information is safe and secure</p>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>© 2026 <span>Varsha Agro Products</span>. All rights reserved.</p></footer>
+
+  <script>
+    let selectedPayment = 'cod';
+    const cart = JSON.parse(localStorage.getItem("varshaCart")) || [];
+    if (cart.length === 0) window.location.href = "cart.html";
+
+    const user = JSON.parse(localStorage.getItem("varshaUser") || "null");
+    if (user) {
+      if (user.name) document.getElementById("delivName").value = user.name;
+      if (user.phone) document.getElementById("delivPhone").value = user.phone;
+      if (user.address) document.getElementById("delivAddress").value = user.address;
+    }
+
+    function renderOrderSummary() {
+      document.getElementById("orderItems").innerHTML = cart.map(item => `
+        <div class="order-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="order-item-info">
+            <h4>${item.name}</h4>
+            <p>Qty: ${item.quantity} · ${item.priceText}</p>
+          </div>
+          <div class="order-item-price">Rs. ${item.price * item.quantity}</div>
+        </div>
+      `).join("");
+      const subtotal = cart.reduce((s,i) => s + i.price * i.quantity, 0);
+      document.getElementById("sumSubtotal").textContent = `Rs. ${subtotal}`;
+      document.getElementById("sumDelivery").textContent = `Rs. 50`;
+      document.getElementById("sumTotal").textContent = `Rs. ${subtotal + 50}`;
+    }
+
+    function selectPayment(el, type) {
+      selectedPayment = type;
+      document.querySelectorAll(".payment-option").forEach(o => o.classList.remove("selected"));
+      el.classList.add("selected");
+      el.querySelector("input[type=radio]").checked = true;
+      document.getElementById("upiInputBox").classList.toggle("show", type === "upi");
+    }
+
+    function placeOrder() {
+      const name = document.getElementById("delivName").value.trim();
+      const phone = document.getElementById("delivPhone").value.replace(/\D/g,"").slice(-10);
+      const address = document.getElementById("delivAddress").value.trim();
+      const city = document.getElementById("delivCity").value.trim();
+      const pin = document.getElementById("delivPin").value.trim();
+      if (!name) { alert("Please enter your name."); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { alert("Please enter a valid 10-digit mobile number."); return; }
+      if (!address || address.length < 8) { alert("Please enter your complete delivery address."); return; }
+      if (!city) { alert("Please enter your city."); return; }
+      if (!/^\d{6}$/.test(pin)) { alert("Please enter a valid 6-digit pincode."); return; }
+      if (selectedPayment === "upi") {
+        const upi = document.getElementById("upiId").value.trim();
+        if (!upi.includes("@")) { alert("Please enter a valid UPI ID."); return; }
+      }
+      if (selectedPayment === "whatsapp") {
+        const subtotal = cart.reduce((s,i) => s + i.price * i.quantity, 0);
+        const itemLines = cart.map(i => `• ${i.name} x${i.quantity} = Rs. ${i.price * i.quantity}`).join("\n");
+        const msg = encodeURIComponent(`*New Order — Varsha Agro Products*\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}, ${city} - ${pin}\n\n*Items:*\n${itemLines}\n\nSubtotal: Rs. ${subtotal}\nDelivery: Rs. 50\n*Total: Rs. ${subtotal + 50}*\n\nPayment: WhatsApp Order`);
+        window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, "_blank");
+      }
+      const orderId = "VAP-" + Date.now().toString().slice(-6);
+      localStorage.removeItem("varshaCart");
+      document.getElementById("checkoutMain").style.display = "none";
+      document.getElementById("successScreen").style.display = "block";
+      document.getElementById("orderId").textContent = `ORDER #${orderId}`;
+    }
+
+    renderOrderSummary();
+  </script>
+</body>
+</html>

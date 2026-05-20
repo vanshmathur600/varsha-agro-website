@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up / Login — Varsha Agro Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#1f5c37;--green-dark:#143d25;--green-light:#eaf3e8;--gold:#9a6a00;--gold-light:#f0c852;--cream:#f9f6f0;--text:#1f2a24;--muted:#556655}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif}
+    header{background:#fff;padding:10px 5%;display:flex;align-items:center;gap:20px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:10}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+    .logo img{width:66px;height:66px;object-fit:contain}
+    .logo-text{font-family:'Playfair Display',serif;font-size:24px;color:var(--green);line-height:1.1}
+    .logo-text span{display:block;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+    nav{display:flex;gap:4px;flex-wrap:wrap}
+    nav a{text-decoration:none;color:#333;font-weight:600;padding:8px 12px;border-radius:6px;font-size:14px;transition:.2s}
+    nav a:hover{background:var(--green-light);color:var(--green)}
+    .auth-hero{min-height:calc(100vh - 106px);padding:55px 7%;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;background:linear-gradient(#f9f6f0ee,#f9f6f0ee),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80") center/cover}
+    .auth-info{background:var(--green);color:white;padding:44px;border-radius:10px;box-shadow:0 10px 28px #0003}
+    .auth-info .label{color:var(--gold-light);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:13px;margin-bottom:14px}
+    .auth-info h1{font-family:'Playfair Display',serif;font-size:40px;line-height:1.15;margin-bottom:18px}
+    .auth-info p{color:#c8e6d0;font-size:16px;line-height:1.75;margin-bottom:22px}
+    .benefits{display:grid;gap:12px;margin-top:20px}
+    .benefit{background:#ffffff14;border:1px solid #ffffff22;border-radius:8px;padding:14px 16px;font-weight:600;font-size:15px}
+    .auth-card{background:white;border-radius:10px;box-shadow:0 10px 28px #0002;padding:32px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;background:#edf4ea;border-radius:8px;padding:5px;margin-bottom:26px}
+    .tab-btn{padding:13px;border:0;background:transparent;border-radius:6px;font-weight:700;color:var(--green);cursor:pointer;font-size:15px;font-family:'DM Sans',sans-serif;transition:.2s}
+    .tab-btn.active{background:var(--green);color:white}
+    .auth-form{display:none}.auth-form.active{display:block}
+    .auth-form h2{font-family:'Playfair Display',serif;color:var(--green);font-size:28px;margin-bottom:6px}
+    .subtext{color:var(--muted);line-height:1.6;margin-bottom:22px;font-size:15px}
+    label{display:block;color:#475247;font-weight:600;margin-bottom:7px;font-size:14px}
+    input,textarea{width:100%;padding:13px;border:1.5px solid #d7dfd1;border-radius:6px;font-size:15px;outline:none;color:var(--text);margin-bottom:18px;font-family:'DM Sans',sans-serif}
+    textarea{resize:vertical;min-height:90px}
+    input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #1f5c3718}
+    .otp-row{display:grid;grid-template-columns:1fr 140px;gap:12px;align-items:start}
+    .otp-row input{margin-bottom:0}
+    .send-otp-btn{padding:13px;border:1.5px solid var(--green);border-radius:6px;background:var(--green-light);color:var(--green);font-weight:700;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:.2s}
+    .send-otp-btn:disabled{opacity:.6;cursor:not-allowed}
+    .auth-btn{width:100%;padding:15px;border:0;border-radius:8px;background:var(--green);color:white;font-weight:700;font-size:16px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;margin-top:4px}
+    .auth-btn:hover{background:var(--green-dark)}
+    .switch-text{text-align:center;color:var(--muted);margin-top:18px;font-size:15px}
+    .switch-link{color:var(--gold);font-weight:700;cursor:pointer}
+    .msg{display:none;margin-top:16px;padding:13px;border-radius:8px;font-weight:600;text-align:center;line-height:1.5;font-size:14px}
+    .msg.success{display:block;background:var(--green-light);color:var(--green)}
+    .msg.error{display:block;background:#fdf0f0;color:#b23b3b}
+    .msg.info{display:block;background:#fff8df;color:#846100}
+    .logged-in-card{background:white;border-radius:10px;box-shadow:0 10px 28px #0002;padding:36px;text-align:center;display:none}
+    .logged-in-card.show{display:block}
+    .logged-in-card h2{font-family:'Playfair Display',serif;color:var(--green);font-size:28px;margin-bottom:10px}
+    .logged-in-card p{color:var(--muted);margin-bottom:24px;font-size:15px}
+    .user-detail{background:var(--green-light);border-radius:8px;padding:16px;margin-bottom:16px;text-align:left}
+    .user-detail strong{color:var(--green);display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+    .user-detail span{font-size:16px;font-weight:600}
+    .btn-go{display:inline-block;padding:14px 28px;background:var(--green);color:white;text-decoration:none;border-radius:8px;font-weight:700;margin:0 6px 12px}
+    .btn-logout{display:inline-block;padding:14px 28px;background:#fdf0f0;color:#b23b3b;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15px}
+    footer{background:#0f1f15;color:#aabfb0;text-align:center;padding:24px;font-size:14px}
+    footer span{color:var(--gold-light)}
+    @media(max-width:950px){.auth-hero{grid-template-columns:1fr;padding:40px 5%}.auth-info h1{font-size:32px}}
+    @media(max-width:600px){.logo-text{font-size:18px}.logo img{width:52px;height:52px}.auth-info,.auth-card,.logged-in-card{padding:24px}.otp-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Varsha Agro Products Logo">
+      <div class="logo-text">Varsha Agro<span>Products</span></div>
+    </a>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+      <a href="index.html#atta">🌾 Products</a>
+      <a href="cart.html">🛒 Cart</a>
+      <a href="index.html#contact">📞 Contact</a>
+    </nav>
+  </header>
+
+  <main class="auth-hero">
+    <section class="auth-info">
+      <div class="label">Secure Phone Login</div>
+      <h1>Shop faster with OTP verified access</h1>
+      <p>Login or create your Varsha Agro account with a mobile OTP. Your details are saved securely for faster repeat orders.</p>
+      <div class="benefits">
+        <div class="benefit">📱 Phone OTP login — no passwords needed</div>
+        <div class="benefit">📦 Address saved for faster checkout</div>
+        <div class="benefit">🔄 Easy reordering of your regular products</div>
+      </div>
+    </section>
+
+    <div class="logged-in-card" id="loggedInCard">
+      <div style="font-size:56px;margin-bottom:12px">👤</div>
+      <h2 id="welcomeName">Welcome back!</h2>
+      <p>You are logged in to your Varsha Agro account.</p>
+      <div class="user-detail"><strong>Phone</strong><span id="userPhone">—</span></div>
+      <div class="user-detail"><strong>Address</strong><span id="userAddress">—</span></div>
+      <a href="index.html" class="btn-go">🛒 Shop Now</a>
+      <a href="cart.html" class="btn-go">📦 View Cart</a><br>
+      <button class="btn-logout" onclick="logOut()">Log Out</button>
+    </div>
+
+    <section class="auth-card" id="authCard">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showForm('login')">Login</button>
+        <button class="tab-btn" onclick="showForm('signup')">Sign Up</button>
+      </div>
+
+      <form class="auth-form active" id="loginForm" onsubmit="loginUser(event)">
+        <h2>Login with OTP</h2>
+        <p class="subtext">Enter your registered mobile number and verify the OTP sent to your phone.</p>
+        <label for="loginPhone">Phone Number</label>
+        <div class="otp-row" style="margin-bottom:18px">
+          <input type="tel" id="loginPhone" maxlength="10" placeholder="10-digit mobile number" required>
+          <button type="button" class="send-otp-btn" onclick="sendOtp('login')">Send OTP</button>
+        </div>
+        <label for="loginOtp">OTP</label>
+        <input type="text" id="loginOtp" maxlength="6" placeholder="Enter 6-digit OTP" required>
+        <button type="submit" class="auth-btn">Verify & Login</button>
+        <p class="switch-text">New customer? <span class="switch-link" onclick="showForm('signup')">Create an account</span></p>
+        <div class="msg" id="loginMsg"></div>
+      </form>
+
+      <form class="auth-form" id="signupForm" onsubmit="signupUser(event)">
+        <h2>Create Account</h2>
+        <p class="subtext">Add your details and verify your phone number with OTP.</p>
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" placeholder="Your full name" required>
+        <label for="signupPhone">Phone Number</label>
+        <div class="otp-row" style="margin-bottom:18px">
+          <input type="tel" id="signupPhone" maxlength="10" placeholder="10-digit mobile number" required>
+          <button type="button" class="send-otp-btn" onclick="sendOtp('signup')">Send OTP</button>
+        </div>
+        <label for="signupAddress">Address</label>
+        <textarea id="signupAddress" placeholder="House no., area, city, state" required></textarea>
+        <label for="signupOtp">OTP</label>
+        <input type="text" id="signupOtp" maxlength="6" placeholder="Enter 6-digit OTP" required>
+        <button type="submit" class="auth-btn">Create Account</button>
+        <p class="switch-text">Already registered? <span class="switch-link" onclick="showForm('login')">Login here</span></p>
+        <div class="msg" id="signupMsg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>© 2026 <span>Varsha Agro Products</span>. All rights reserved.</p></footer>
+
+  <script>
+    function showLoggedIn() {
+      const user = JSON.parse(localStorage.getItem("varshaUser") || "null");
+      if (user && user.name) {
+        document.getElementById("authCard").style.display = "none";
+        document.getElementById("loggedInCard").classList.add("show");
+        document.getElementById("welcomeName").textContent = "Welcome, " + user.name.split(" ")[0] + "!";
+        document.getElementById("userPhone").textContent = user.phone || "—";
+        document.getElementById("userAddress").textContent = user.address || "—";
+      }
+    }
+    function logOut() {
+      localStorage.removeItem("varshaUser");
+      localStorage.removeItem("varshaLoggedIn");
+      document.getElementById("loggedInCard").classList.remove("show");
+      document.getElementById("authCard").style.display = "block";
+    }
+    function showForm(type) {
+      document.getElementById("loginForm").classList.toggle("active", type === "login");
+      document.getElementById("signupForm").classList.toggle("active", type === "signup");
+      document.querySelectorAll(".tab-btn")[0].classList.toggle("active", type === "login");
+      document.querySelectorAll(".tab-btn")[1].classList.toggle("active", type === "signup");
+    }
+    function showMsg(id, text, type) {
+      const el = document.getElementById(id);
+      el.textContent = text; el.className = "msg " + type;
+    }
+    function phoneFor(type) {
+      return document.getElementById(type === "login" ? "loginPhone" : "signupPhone").value.replace(/\D/g,"").slice(-10);
+    }
+    async function apiRequest(url, data) {
+      let response;
+      try {
+        response = await fetch(url, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data) });
+      } catch {
+        throw new Error("Server is not running. Please start the server and refresh.");
+      }
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.message || "Something went wrong.");
+      return payload;
+    }
+    async function sendOtp(type) {
+      const msgId = type === "login" ? "loginMsg" : "signupMsg";
+      const phone = phoneFor(type);
+      if (!/^[6-9]\d{9}$/.test(phone)) { showMsg(msgId, "Enter a valid 10-digit Indian mobile number.", "error"); return; }
+      showMsg(msgId, "Sending OTP to your phone...", "info");
+      try {
+        const res = await apiRequest("/api/auth/send-otp", { phone, purpose: type });
+        showMsg(msgId, res.message || "OTP sent to your phone.", "success");
+      } catch(e) { showMsg(msgId, e.message, "error"); }
+    }
+    async function signupUser(event) {
+      event.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const phone = phoneFor("signup");
+      const address = document.getElementById("signupAddress").value.trim();
+      const otp = document.getElementById("signupOtp").value.trim();
+      if (name.length < 2) { showMsg("signupMsg","Please enter your full name.","error"); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { showMsg("signupMsg","Enter a valid 10-digit mobile number.","error"); return; }
+      if (address.length < 8) { showMsg("signupMsg","Please enter your complete address.","error"); return; }
+      showMsg("signupMsg","Verifying OTP and creating account...","info");
+      try {
+        const res = await apiRequest("/api/auth/signup", { name, phone, address, otp });
+        localStorage.setItem("varshaLoggedIn","true");
+        localStorage.setItem("varshaUser", JSON.stringify(res.user));
+        showMsg("signupMsg", res.message || "Account created!", "success");
+        setTimeout(() => { showLoggedIn(); }, 900);
+      } catch(e) { showMsg("signupMsg", e.message, "error"); }
+    }
+    async function loginUser(event) {
+      event.preventDefault();
+      const phone = phoneFor("login");
+      const otp = document.getElementById("loginOtp").value.trim();
+      if (!/^[6-9]\d{9}$/.test(phone)) { showMsg("loginMsg","Enter a valid 10-digit mobile number.","error"); return; }
+      showMsg("loginMsg","Verifying OTP...","info");
+      try {
+        const res = await apiRequest("/api/auth/login", { phone, otp });
+        localStorage.setItem("varshaLoggedIn","true");
+        localStorage.setItem("varshaUser", JSON.stringify(res.user));
+        showMsg("loginMsg", res.message || "Logged in!", "success");
+        setTimeout(() => { showLoggedIn(); }, 900);
+      } catch(e) { showMsg("loginMsg", e.message, "error"); }
+    }
+    showLoggedIn();
+  </script>
+</body>
+</html>

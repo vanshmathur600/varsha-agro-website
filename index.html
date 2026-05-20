@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varsha Agro Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1f5c37;
+      --green-dark: #143d25;
+      --green-light: #eaf3e8;
+      --gold: #9a6a00;
+      --gold-light: #f0c852;
+      --cream: #f9f6f0;
+      --text: #1f2a24;
+      --muted: #556655;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif}
+    header{background:#fff;padding:10px 5%;display:flex;align-items:center;gap:20px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:100}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+    .logo img{width:72px;height:72px;object-fit:contain}
+    .logo-text{font-family:'Playfair Display',serif;font-size:26px;color:var(--green);line-height:1.1}
+    .logo-text span{display:block;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+    .nav-cats a{color:var(--gold);font-weight:600;text-transform:uppercase;text-decoration:none;margin:0 8px;font-size:14px;letter-spacing:.5px}
+    nav{display:flex;gap:6px;align-items:center}
+    nav a{display:flex;align-items:center;gap:6px;text-decoration:none;color:#333;font-weight:600;padding:8px 12px;border-radius:6px;font-size:14px;transition:.2s}
+    nav a:hover{background:var(--green-light);color:var(--green)}
+    .cart-link{position:relative}
+    .cart-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:white;border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;display:none}
+    .user-greeting{font-weight:600;color:var(--green);font-size:14px;padding:8px 12px}
+    .hero{min-height:580px;background:linear-gradient(135deg,#0f3320e8,#1a4d2be0),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80") center/cover;color:white;display:flex;align-items:center;padding:0 8%}
+    .hero-content{max-width:680px}
+    .hero-label{color:var(--gold-light);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:3px;margin-bottom:16px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:62px;line-height:1.05;margin-bottom:22px}
+    .hero p{font-size:18px;line-height:1.75;color:#ddeedd;max-width:520px}
+    .hero-btns{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+    .btn-primary{padding:15px 30px;background:var(--gold-light);color:var(--text);font-weight:700;border-radius:6px;text-decoration:none;font-size:15px}
+    .btn-outline{padding:15px 30px;border:2px solid #fff;color:#fff;font-weight:700;border-radius:6px;text-decoration:none;font-size:15px}
+    .section{padding:70px 8%;scroll-margin-top:110px}
+    h2{font-family:'Playfair Display',serif;font-size:40px;color:var(--green);margin-bottom:16px}
+    .section-title{text-align:center;margin-bottom:40px}
+    .top-label{color:var(--gold);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:2px;margin-bottom:10px}
+    .section-title p{color:var(--muted);font-size:17px;line-height:1.7;max-width:580px;margin:0 auto}
+    .about{background:linear-gradient(#ffffffee,#ffffffee),url("https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1600&q=80") center/cover;display:flex;align-items:center}
+    .about-box{background:#fffffff5;padding:50px;border-radius:10px;max-width:980px;box-shadow:0 10px 30px #0002;border-left:5px solid var(--green)}
+    .about p{color:var(--muted);font-size:17px;line-height:1.8;margin-bottom:16px}
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+    .card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px #0001;transition:.25s;border:1px solid #eef2ea}
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 28px #0002}
+    .card img{width:100%;height:210px;object-fit:cover}
+    .card-body{padding:20px}
+    .tag{display:inline-block;background:var(--green-light);color:var(--green);padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;margin-bottom:10px;letter-spacing:.5px}
+    .card h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:14px;margin-bottom:14px;line-height:1.6}
+    .price{font-size:19px;font-weight:700;color:var(--gold);margin-bottom:14px}
+    .add-btn{width:100%;padding:12px;background:var(--green);color:white;border:0;border-radius:6px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15px;transition:.2s}
+    .add-btn:hover{background:var(--green-dark)}
+    .add-btn.added{background:#2d8a52}
+    .features{background:white;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:10px;box-shadow:0 4px 18px #0001;overflow:hidden;margin:0 8% 60px}
+    .feature{padding:32px 24px;text-align:center;border-right:1px solid #eef2ea}
+    .feature:last-child{border-right:0}
+    .feature-icon{font-size:32px;margin-bottom:12px}
+    .feature h3{font-family:'Playfair Display',serif;color:var(--green);margin-bottom:8px;font-size:20px}
+    .feature p{color:var(--muted);font-size:14px;line-height:1.6}
+    .contact{background:var(--green);color:white;text-align:center}
+    .contact h2{color:white}
+    .contact > p{color:#c8e6d0;margin-bottom:0}
+    .contact-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:stretch;max-width:1100px;margin:32px auto 0}
+    .details-box,.enquiry-form{background:white;color:var(--text);padding:34px;border-radius:10px;box-shadow:0 10px 28px #0003;text-align:left}
+    .details-box h3,.enquiry-form h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--green);margin-bottom:22px}
+    .detail-item{border-bottom:1px solid #e5ecdf;padding-bottom:14px;margin-bottom:14px}
+    .detail-item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+    .detail-item h4{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .details-box p{color:var(--muted)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+    .enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;padding:13px;border:1.5px solid #d7dfd1;border-radius:6px;font-size:15px;outline:none;color:var(--text);font-family:'DM Sans',sans-serif}
+    .enquiry-form textarea{resize:vertical;margin-bottom:16px}
+    .enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{border-color:var(--green)}
+    .submit-btn{width:100%;padding:14px;background:var(--gold-light);color:var(--text);border:0;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer;font-family:'DM Sans',sans-serif}
+    footer{background:#0f1f15;color:#aabfb0;text-align:center;padding:24px;font-size:14px}
+    footer span{color:var(--gold-light)}
+    @media(max-width:900px){header{flex-wrap:wrap;gap:10px}.nav-cats{display:none}.features{grid-template-columns:repeat(2,1fr);margin:0 5% 40px}.feature{border-right:0;border-bottom:1px solid #eef2ea}.feature:nth-child(odd){border-right:1px solid #eef2ea}.feature:nth-last-child(-n+2){border-bottom:0}.hero h1{font-size:44px}.contact-layout{grid-template-columns:1fr}}
+    @media(max-width:600px){.logo-text{font-size:20px}.logo img{width:54px;height:54px}.hero{padding:60px 5%}.hero h1{font-size:34px}.section{padding:48px 5%}.about-box{padding:28px}.features{grid-template-columns:1fr;margin:0 5% 40px}.feature:nth-child(odd){border-right:0}.feature{border-bottom:1px solid #eef2ea}.form-row{grid-template-columns:1fr}.hero-btns{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Varsha Agro Products Logo">
+      <div class="logo-text">Varsha Agro<span>Products</span></div>
+    </a>
+    <div class="nav-cats">
+      <a href="#atta">Atta</a> | <a href="#oil">Oil</a> | <a href="#masala">Masala</a>
+    </div>
+    <nav>
+      <a href="#home">🏠 Home</a>
+      <a href="#about">ℹ️ About</a>
+      <a href="cart.html" class="cart-link">🛒 Cart<span class="cart-badge" id="cartBadge"></span></a>
+      <a href="signup-login.html" id="authLink">👤 Sign Up / Login</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-label">Atta · Oil · Masala</div>
+      <h1>Fresh Agro Products for Every Home</h1>
+      <p>Premium fresh atta, pure oil, and authentic masala made with care, quality, and traditional taste for everyday Indian kitchens.</p>
+      <div class="hero-btns">
+        <a href="#atta" class="btn-primary">Shop Now</a>
+        <a href="#about" class="btn-outline">About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="about-box">
+      <h2>About Us</h2>
+      <p>Varsha Agro Products is dedicated to delivering fresh, pure, and trusted agro products to families, shops, and food businesses across Lucknow and beyond.</p>
+      <p>Our fresh atta is prepared from selected wheat, our pure oils are chosen for clean everyday cooking, and our authentic masalas are blended to bring rich aroma, color, and traditional Indian taste to every meal.</p>
+      <p>We focus on freshness, purity, hygiene, and honest quality so every customer receives dependable products for daily use.</p>
+    </div>
+  </section>
+
+  <section class="section" id="atta">
+    <div class="section-title">
+      <div class="top-label">Our Special Products</div>
+      <h2>Fresh Atta & Besan</h2>
+      <p>Soft, wholesome, and fresh flour products for everyday family meals.</p>
+    </div>
+    <div class="products" id="attaProducts"></div>
+  </section>
+
+  <section class="section" id="oil" style="background:white">
+    <div class="section-title">
+      <div class="top-label">Pure Cooking Oils</div>
+      <h2>Pure Oils</h2>
+      <p>Clean, natural, and reliable oils for everyday Indian cooking.</p>
+    </div>
+    <div class="products" id="oilProducts"></div>
+  </section>
+
+  <section class="section" id="masala">
+    <div class="section-title">
+      <div class="top-label">Authentic Taste</div>
+      <h2>Authentic Masala</h2>
+      <p>Traditional masalas with rich aroma, color, and flavor.</p>
+    </div>
+    <div class="products" id="masalaProducts"></div>
+  </section>
+
+  <div class="features">
+    <div class="feature"><div class="feature-icon">🌾</div><h3>Fresh Quality</h3><p>Products selected and packed carefully for daily use.</p></div>
+    <div class="feature"><div class="feature-icon">🫙</div><h3>Pure Taste</h3><p>Natural flavor and trusted quality for every kitchen.</p></div>
+    <div class="feature"><div class="feature-icon">🌶️</div><h3>Authentic Masala</h3><p>Traditional aroma, color, and taste in every pack.</p></div>
+    <div class="feature"><div class="feature-icon">🚚</div><h3>Reliable Supply</h3><p>Available for homes, shops, and regular buyers.</p></div>
+  </div>
+
+  <section class="section contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>For orders, product enquiries, regular supply, or any other query, send your enquiry below.</p>
+    <div class="contact-layout">
+      <form class="enquiry-form" onsubmit="sendEnquiry(event)">
+        <h3>Enquiry Form</h3>
+        <div class="form-row">
+          <div><input type="text" id="name" placeholder="Your Name" required></div>
+          <div><input type="tel" id="phone" placeholder="Phone Number" required></div>
+        </div>
+        <div class="form-row">
+          <div><input type="email" id="email" placeholder="Email Address"></div>
+          <div>
+            <select id="product" required>
+              <option value="">Select Product</option>
+              <option value="Atta">Atta</option>
+              <option value="Oil">Oil</option>
+              <option value="Masala">Masala</option>
+              <option value="Besan">Besan</option>
+              <option value="Regular Supply">Regular Supply</option>
+              <option value="Any Other Query">Any Other Query</option>
+            </select>
+          </div>
+        </div>
+        <textarea id="message" rows="5" placeholder="Write your enquiry here..." required></textarea>
+        <button type="submit" class="submit-btn">Submit Enquiry →</button>
+      </form>
+      <div class="details-box">
+        <h3>Our Details</h3>
+        <div class="detail-item"><h4>Company</h4><p>Varsha Agro Products</p></div>
+        <div class="detail-item"><h4>Phone</h4><p>+91 XXXXXXXXXX</p></div>
+        <div class="detail-item"><h4>Email</h4><p>varshaagroproducts@gmail.com</p></div>
+        <div class="detail-item"><h4>Address</h4><p>Takrohi, Indira Nagar, Lucknow, UP</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><p>© 2026 <span>Varsha Agro Products</span>. All rights reserved. | Lucknow, Uttar Pradesh</p></footer>
+
+  <script>
+    const products = {
+      atta: [
+        ["Sharbati Atta","Atta","Premium quality atta made from selected Sharbati wheat for soft and tasty rotis.","Rs. 480 / 10 kg","sharbati-atta.png"],
+        ["Dybasafe Atta","Atta","A carefully prepared atta option made for health-conscious daily meals.","Rs. 560 / 10 kg","dybasafe-atta.png"],
+        ["Heartfit Atta","Atta","Wholesome atta made for balanced nutrition, everyday energy, and soft rotis.","Rs. 540 / 10 kg","heartfit-atta.png"],
+        ["Multigrain Atta","Atta","A nutritious blend of grains made for healthy, soft, and tasty rotis.","Rs. 520 / 10 kg","multigrain-atta.png"],
+        ["Fresh Besan","Besan","Fine quality gram flour for pakoras, sweets, snacks, and traditional recipes.","Rs. 120 / kg","besan.png"]
+      ],
+      oil: [
+        ["Black Mustard Oil","Oil","Strong aroma and traditional taste, perfect for pickles and Indian cooking.","Rs. 190 / litre","black-mustard-oil.png"],
+        ["Yellow Mustard Oil","Oil","Pure yellow mustard oil with rich flavor for daily kitchen use.","Rs. 185 / litre","yellow-mustard-oil.png"],
+        ["Coconut Oil","Oil","Pure coconut oil with natural freshness for cooking and traditional use.","Rs. 240 / litre","coconut-oil.png"],
+        ["Groundnut Oil","Oil","Pure groundnut oil with rich taste, ideal for everyday cooking.","Rs. 210 / litre","groundnut-oil.png"],
+        ["Sunflower Oil","Oil","Light and clean cooking oil suitable for frying and daily meals.","Rs. 175 / litre","sunflower-oil.png"],
+        ["Sesame Oil","Oil","Nutty, aromatic sesame oil for traditional recipes and healthy cooking.","Rs. 230 / litre","sesame-oil.png"]
+      ],
+      masala: [
+        ["Red Chilli Powder","Masala","Rich color and balanced heat for spicy and flavorful Indian dishes.","Rs. 130 / 500 g","red-chilli-powder.png"],
+        ["Coriander Powder","Masala","Freshly ground coriander powder with natural aroma and earthy taste.","Rs. 95 / 500 g","coriander-powder.png"],
+        ["Turmeric Powder","Masala","Bright, aromatic turmeric powder packed for purity and everyday cooking.","Rs. 95 / 500 g","turmeric-powder.png"],
+        ["Garam Masala","Masala","Aromatic spice blend for rich, warm, and traditional Indian flavor.","Rs. 160 / 250 g","garam-masala.png"]
+      ]
+    };
+
+    function render(section, id) {
+      document.getElementById(id).innerHTML = products[section].map(p => `
+        <div class="card">
+          <img src="${p[4]}" alt="${p[0]}" loading="lazy">
+          <div class="card-body">
+            <span class="tag">${p[1]}</span>
+            <h3>${p[0]}</h3>
+            <p>${p[2]}</p>
+            <div class="price">${p[3]}</div>
+            <button class="add-btn" onclick='addToCart(${JSON.stringify(p)}, this)'>Add to Cart</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem("varshaCart")) || [];
+      const total = cart.reduce((s,i) => s + i.quantity, 0);
+      const badge = document.getElementById("cartBadge");
+      if (total > 0) { badge.textContent = total; badge.style.display = "flex"; }
+      else { badge.style.display = "none"; }
+    }
+
+    function addToCart(p, btn) {
+      const item = { name:p[0], category:p[1], priceText:p[3], price:Number(p[3].match(/\d+/)[0]), image:p[4], quantity:1 };
+      let cart = JSON.parse(localStorage.getItem("varshaCart")) || [];
+      const existing = cart.find(i => i.name === item.name);
+      if (existing) existing.quantity += 1;
+      else cart.push(item);
+      localStorage.setItem("varshaCart", JSON.stringify(cart));
+      btn.textContent = "✓ Added!";
+      btn.classList.add("added");
+      setTimeout(() => { btn.textContent = "Add to Cart"; btn.classList.remove("added"); }, 1500);
+      updateCartBadge();
+    }
+
+    function sendEnquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const email = document.getElementById("email").value;
+      const product = document.getElementById("product").value;
+      const message = document.getElementById("message").value;
+      const subject = encodeURIComponent(`Enquiry for ${product} — ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nProduct: ${product}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:varshaagroproducts@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function updateAuthLink() {
+      const user = JSON.parse(localStorage.getItem("varshaUser") || "null");
+      const link = document.getElementById("authLink");
+      if (user && user.name) {
+        link.textContent = "👤 " + user.name.split(" ")[0];
+        link.href = "signup-login.html";
+      }
+    }
+
+    render("atta","attaProducts");
+    render("oil","oilProducts");
+    render("masala","masalaProducts");
+    updateCartBadge();
+    updateAuthLink();
+  </script>
+</body>
+</html>
+

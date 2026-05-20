@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — Varsha Agro Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#1f5c37;--green-dark:#143d25;--green-light:#eaf3e8;--gold:#9a6a00;--gold-light:#f0c852;--cream:#f9f6f0;--text:#1f2a24;--muted:#556655}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif}
+    header{background:#fff;padding:10px 5%;display:flex;align-items:center;gap:20px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:100}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+    .logo img{width:66px;height:66px;object-fit:contain}
+    .logo-text{font-family:'Playfair Display',serif;font-size:24px;color:var(--green);line-height:1.1}
+    .logo-text span{display:block;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+    nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+    nav a{text-decoration:none;color:#333;font-weight:600;padding:8px 12px;border-radius:6px;font-size:14px;transition:.2s}
+    nav a:hover{background:var(--green-light);color:var(--green)}
+    .cart-link{position:relative}
+    .cart-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:white;border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
+    .cart-page{padding:48px 6%;max-width:1300px;margin:0 auto}
+    .cart-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+    .cart-header h1{font-family:'Playfair Display',serif;font-size:44px;color:var(--green)}
+    .cart-header p{color:var(--muted);margin-top:6px}
+    .secure-badge{background:var(--green-light);color:var(--green);padding:10px 16px;border-radius:6px;font-weight:700;font-size:14px}
+    .cart-layout{display:grid;grid-template-columns:2fr .9fr;gap:28px;align-items:start}
+    .cart-panel{background:white;border-radius:10px;box-shadow:0 4px 16px #0001;overflow:hidden;border:1px solid #eef2ea}
+    .cart-panel-header{display:grid;grid-template-columns:1fr 110px 130px 100px;gap:16px;padding:18px 24px;border-bottom:1px solid #eef2ea;color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:#fafcf9}
+    .cart-item{display:grid;grid-template-columns:1fr 110px 130px 100px;gap:16px;align-items:center;padding:22px 24px;border-bottom:1px solid #f0f4ee}
+    .cart-item:last-child{border-bottom:0}
+    .product-info{display:flex;gap:16px;align-items:center}
+    .product-info img{width:88px;height:80px;object-fit:cover;border-radius:8px;flex-shrink:0}
+    .product-info h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:4px}
+    .product-info p{color:var(--muted);font-size:13px;margin-bottom:6px}
+    .stock{color:var(--green);font-size:12px;font-weight:700;margin-bottom:6px}
+    .remove{color:#b23b3b;font-size:13px;font-weight:700;cursor:pointer;border:0;background:none;padding:0;font-family:'DM Sans',sans-serif}
+    .qty-control{display:inline-flex;align-items:center;border:1.5px solid #d7dfd1;border-radius:6px;overflow:hidden}
+    .qty-control button{width:32px;height:32px;border:0;background:#f4f7f2;color:var(--green);font-size:18px;font-weight:700;cursor:pointer}
+    .qty-control span{width:36px;text-align:center;font-weight:700}
+    .item-price,.item-total{font-weight:700;font-size:16px}
+    .item-total{color:var(--green)}
+    .empty-cart{padding:55px;text-align:center}
+    .empty-cart h2{font-family:'Playfair Display',serif;color:var(--green);margin-bottom:12px;font-size:30px}
+    .empty-cart p{color:var(--muted);margin-bottom:24px}
+    .side-column{display:grid;gap:18px}
+    .summary-panel,.coupon-box{background:white;border-radius:10px;box-shadow:0 4px 16px #0001;padding:26px;border:1px solid #eef2ea}
+    .summary-panel h2,.coupon-box h3{font-family:'Playfair Display',serif;color:var(--green);margin-bottom:20px}
+    .summary-row{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:14px;font-size:16px}
+    .summary-total{border-top:1.5px solid #dde5d7;padding-top:16px;margin-top:8px;font-size:22px;font-weight:700;color:var(--text);display:flex;justify-content:space-between}
+    .btn-checkout{display:block;width:100%;margin-top:16px;padding:15px;text-align:center;text-decoration:none;font-weight:700;border-radius:8px;border:0;cursor:pointer;font-size:15px;background:var(--green);color:white;font-family:'DM Sans',sans-serif;transition:.2s}
+    .btn-checkout:hover{background:var(--green-dark)}
+    .btn-continue{display:block;width:100%;margin-top:10px;padding:14px;text-align:center;text-decoration:none;font-weight:700;border-radius:8px;background:var(--gold-light);color:var(--text);font-size:15px}
+    .btn-clear{display:block;width:100%;margin-top:10px;padding:13px;text-align:center;font-weight:700;border-radius:8px;border:0;cursor:pointer;font-size:14px;background:#fdf0f0;color:#b23b3b;font-family:'DM Sans',sans-serif}
+    .coupon-form{display:flex;gap:10px}
+    .coupon-form input{flex:1;padding:12px;border:1.5px solid #d7dfd1;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px}
+    .coupon-form button{padding:12px 16px;border:0;background:var(--green);color:white;border-radius:6px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+    footer{background:#0f1f15;color:#aabfb0;text-align:center;padding:24px;font-size:14px;margin-top:60px}
+    footer span{color:var(--gold-light)}
+    @media(max-width:1000px){.cart-layout{grid-template-columns:1fr}}
+    @media(max-width:700px){header{flex-wrap:wrap}.cart-header{flex-direction:column;align-items:flex-start}.cart-panel-header{display:none}.cart-item{grid-template-columns:1fr}.product-info{align-items:flex-start}}
+    @media(max-width:500px){.cart-page{padding:30px 4%}.product-info{flex-direction:column}.product-info img{width:100%;height:160px}.coupon-form{flex-direction:column}.logo-text{font-size:18px}.logo img{width:52px;height:52px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Varsha Agro Products Logo">
+      <div class="logo-text">Varsha Agro<span>Products</span></div>
+    </a>
+    <nav>
+      <a href="index.html">🏠 Home</a>
+      <a href="index.html#atta">🌾 Products</a>
+      <a href="cart.html" class="cart-link">🛒 Cart<span class="cart-badge" id="cartBadge"></span></a>
+      <a href="index.html#contact">📞 Contact</a>
+      <a href="signup-login.html" id="authLink">👤 Sign Up / Login</a>
+    </nav>
+  </header>
+
+  <main class="cart-page">
+    <div class="cart-header">
+      <div><h1>Shopping Cart</h1><p>Review your items, update quantities, and proceed to checkout.</p></div>
+      <div class="secure-badge">🔒 Secure Checkout</div>
+    </div>
+    <div class="cart-layout">
+      <section class="cart-panel">
+        <div class="cart-panel-header"><span>Product</span><span>Price</span><span>Quantity</span><span>Total</span></div>
+        <div id="cartItems"></div>
+      </section>
+      <aside class="side-column">
+        <div class="summary-panel">
+          <h2>Order Summary</h2>
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+          <div class="summary-row"><span>Delivery</span><span id="delivery">Rs. 0</span></div>
+          <div class="summary-row"><span>Discount</span><span id="discount">Rs. 0</span></div>
+          <div class="summary-total"><span>Total</span><span id="total">Rs. 0</span></div>
+          <button class="btn-checkout" onclick="goToCheckout()">Proceed to Checkout →</button>
+          <a href="index.html#atta" class="btn-continue">← Continue Shopping</a>
+          <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+        </div>
+        <div class="coupon-box">
+          <h3>Apply Coupon</h3>
+          <div class="coupon-form">
+            <input type="text" id="couponInput" placeholder="Enter coupon code">
+            <button onclick="applyCoupon()">Apply</button>
+          </div>
+          <p id="couponMsg" style="margin-top:10px;font-size:13px;color:var(--green);display:none"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer><p>© 2026 <span>Varsha Agro Products</span>. All rights reserved.</p></footer>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("varshaCart")) || [];
+    let discount = 0;
+    const cartItemsEl = document.getElementById("cartItems");
+    const subtotalEl = document.getElementById("subtotal");
+    const deliveryEl = document.getElementById("delivery");
+    const discountEl = document.getElementById("discount");
+    const totalEl = document.getElementById("total");
+
+    function saveCart(){ localStorage.setItem("varshaCart", JSON.stringify(cart)); }
+
+    function updateCartBadge() {
+      const total = cart.reduce((s,i) => s + i.quantity, 0);
+      const badge = document.getElementById("cartBadge");
+      if (total > 0) { badge.textContent = total; badge.style.display = "flex"; }
+      else badge.style.display = "none";
+    }
+
+    function renderCart() {
+      updateCartBadge();
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<div class="empty-cart"><h2>Your cart is empty</h2><p>Add atta, oil, or masala products to see them here.</p><a href="index.html#atta" class="btn-continue" style="display:inline-block;width:auto;padding:14px 28px">Start Shopping</a></div>`;
+        subtotalEl.textContent="Rs. 0"; deliveryEl.textContent="Rs. 0"; discountEl.textContent="Rs. 0"; totalEl.textContent="Rs. 0";
+        return;
+      }
+      cartItemsEl.innerHTML = cart.map((item,i) => `
+        <div class="cart-item">
+          <div class="product-info">
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <h3>${item.name}</h3>
+              <p>${item.category} · ${item.priceText}</p>
+              <div class="stock">✓ In Stock</div>
+              <button class="remove" onclick="removeItem(${i})">Remove</button>
+            </div>
+          </div>
+          <div class="item-price">Rs. ${item.price}</div>
+          <div class="qty-control">
+            <button onclick="changeQty(${i},-1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQty(${i},1)">+</button>
+          </div>
+          <div class="item-total">Rs. ${item.price * item.quantity}</div>
+        </div>
+      `).join("");
+      const subtotal = cart.reduce((s,i) => s + i.price * i.quantity, 0);
+      const delivery = subtotal > 0 ? 50 : 0;
+      const discountAmt = Math.round(subtotal * discount / 100);
+      subtotalEl.textContent = `Rs. ${subtotal}`;
+      deliveryEl.textContent = `Rs. ${delivery}`;
+      discountEl.textContent = `− Rs. ${discountAmt}`;
+      totalEl.textContent = `Rs. ${subtotal + delivery - discountAmt}`;
+    }
+
+    function changeQty(i, amt) {
+      cart[i].quantity += amt;
+      if (cart[i].quantity <= 0) cart.splice(i,1);
+      saveCart(); renderCart();
+    }
+    function removeItem(i) { cart.splice(i,1); saveCart(); renderCart(); }
+    function clearCart() { cart=[]; discount=0; saveCart(); renderCart(); }
+
+    const COUPONS = { "VARSHA10": 10, "FRESH15": 15 };
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const msg = document.getElementById("couponMsg");
+      if (COUPONS[code]) {
+        discount = COUPONS[code];
+        msg.textContent = `✓ Coupon applied! ${discount}% off`;
+        msg.style.color = "var(--green)";
+      } else {
+        discount = 0;
+        msg.textContent = "Invalid coupon code.";
+        msg.style.color = "#b23b3b";
+      }
+      msg.style.display = "block";
+      renderCart();
+    }
+
+    function goToCheckout() {
+      if (cart.length === 0) { alert("Your cart is empty."); return; }
+      window.location.href = "checkout.html";
+    }
+
+    function updateAuthLink() {
+      const user = JSON.parse(localStorage.getItem("varshaUser") || "null");
+      const link = document.getElementById("authLink");
+      if (user && user.name) link.textContent = "👤 " + user.name.split(" ")[0];
+    }
+
+    renderCart();
+    updateAuthLink();
+  </script>
+</body>
+</html>
+
